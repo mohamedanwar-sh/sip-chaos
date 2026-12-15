@@ -3,7 +3,7 @@ import React, {useEffect, useRef, useState} from 'react';
 // All parts use the same open rim and liquid surface, including the independent syrup trails.
 const glass = 'M79 64L100 228C102 251 218 251 220 228L241 64';
 const beans = ['#683621', '#9b5635', '#7a3f26', '#452721', '#573026'];
-const milkFill = ['#fff6df', '#fffdf7', '#edc88f', '#f7d8b4', '#fffef4'];
+export const milkFill = ['#fff6df', '#fffdf7', '#edc88f', '#f7d8b4', '#fffef4'];
 const shine = 'M0 -11Q1 -1 10 0Q1 1 0 11Q-1 1 -10 0Q-1 -1 0 -11Z';
 const syrup = {
   caramel: ['#f29734', 'M92 84Q95 74 131 80T194 79T225 87Q216 94 211 90V124Q206 135 202 124V95Q185 102 182 94V109Q178 119 174 109V94L134 90Q118 87 126 97V135Q120 146 116 135V99Q101 98 92 84Z'],
@@ -54,9 +54,11 @@ export default function CoffeeGlass({drink, milk, extras, scale, label, pouring}
     <defs><clipPath id="mc-inside"><path d={glass}/></clipPath></defs>
     <Sparks/>
     <g className="mc-scale" style={{transform:`scale(${scale})`}}>
+      <g className="mc-bump">
+      {!cold && !cream && !ice && <g className="mc-steam" fill="none" stroke="var(--blue)" strokeWidth="3.5" opacity=".7"><path d="M132 40q-10 -12 0 -22t0 -22"/><path d="M160 34q-10 -12 0 -22t0 -22"/><path d="M188 40q-10 -12 0 -22t0 -22"/></g>}
       <ellipse cx="166" cy="237" rx="84" ry="13" fill="var(--blue)" opacity=".14"/>
-      <path d={glass} fill="#fffdf8"/>
-      <ellipse cx="160" cy="64" rx="81" ry="16" fill="#fffdf8" stroke="var(--blue)" strokeWidth="4"/>
+      <path d={glass} fill="var(--glass,#fffdf8)"/>
+      <ellipse cx="160" cy="64" rx="81" ry="16" fill="var(--glass,#fffdf8)" stroke="var(--blue)" strokeWidth="4"/>
       {pouring && <path key={'pour'+drink} className="mc-stream" pathLength="100" d="M161 -8Q157 27 160 83V230" stroke={coffee} strokeWidth="13" fill="none"/>}
       <g clipPath="url(#mc-inside)">
         <g key={drink} className="mc-fill">
@@ -102,6 +104,8 @@ export default function CoffeeGlass({drink, milk, extras, scale, label, pouring}
         <path className="mc-stream" d="M199 -8Q163 7 165 84" stroke={dairy} strokeWidth="12"/>
       </g>}
       {shot && <path className="mc-stream" d="M112 -8Q150 13 145 86" stroke="#432117" strokeWidth="10" fill="none"/>}
+      <path d="M232 90L216 214" stroke="white" strokeWidth="7" opacity=".35"/>
+      </g>
     </g>
   </svg>;
 }

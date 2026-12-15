@@ -357,7 +357,7 @@ export default function BuildCup({pendingFlight, ref}) {
     <MobileCup {...{step, setStep, ticket, submit, nameEl, mobileCup, active, size, style, cup, name, art,
       setDrink, setSize, setMilk, setExtras, setStyle, writeName, setArt, orderUp, surprise, free, total, summary}}
       drinks={DRINKS} sizes={SIZES} milks={MILKS} toppings={EXTRAS} busy={!!preview}
-      welcome={welcome && savedOnArrival} repeat={() => { same(); setStep(3); }} fresh={fresh}
+      welcome={welcome && savedOnArrival} repeat={() => { same(); setStep(4); }} fresh={fresh}
       src={frame(cup, 0, 480)} />
   </section>;
 
