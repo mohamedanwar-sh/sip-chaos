@@ -106,22 +106,13 @@
 .cl-wall{will-change:transform,opacity;backface-visibility:hidden}
 .cl-hero .cl-liquid{z-index:2}.cl-hero .cl-name{z-index:1}.cl-hero .cl-you{z-index:3}
 
-/* the wall sits in its own clear band between the title and the button, so every cup reads in full colour */
-@media (min-width:761px){
-  .cl-wall{top:19%;bottom:15%;grid-template-rows:repeat(4,1fr);background:repeating-linear-gradient(180deg,transparent 0 calc(25% - 6px),var(--blue) calc(25% - 6px) 25%)}
-  .cl-slot{grid-column:6;grid-row:2}
-  .cl-c:nth-of-type(n+48){display:none}
-  .cl-veil{display:none}
-  .cl-title{font-size:clamp(52px,6.6vw,120px)}
-  .cl-end{padding:2.2% 4% 2.2%}
-}
-/* phone: the wall gets its own clear band between the title and the button, so every cup reads in full colour */
-@media (max-width:760px){
-  .cl-wall{top:24%;bottom:18%;padding:0 3vw;grid-template-rows:repeat(4,1fr);background:repeating-linear-gradient(180deg,transparent 0 calc(25% - 4px),var(--blue) calc(25% - 4px) 25%)}
-  .cl-slot{grid-column:3;grid-row:2}
-  .cl-c:nth-of-type(n+20){display:none}
-  .cl-veil{display:none}
-  .cl-title{font-size:clamp(44px,13vw,64px)}
-  .cl-end{padding:9% 5% 6%}
+/* the wall fills the screen again; a soft blurred fade keeps the title and the button readable while the middle rows stay in full colour */
+.cl-veil{background:rgba(245,241,232,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 15%,transparent 29%,transparent 73%,#000 87%,#000 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 15%,transparent 29%,transparent 73%,#000 87%,#000 100%)}
+@media (max-width:900px){
+  .cl-veil{background:rgba(245,241,232,.86);
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 14%,transparent 25%,transparent 76%,#000 87%,#000 100%);
+    mask-image:linear-gradient(180deg,#000 0%,#000 14%,transparent 25%,transparent 76%,#000 87%,#000 100%)}
   .cl-hero .cl-you,.cl-slot .cl-you{top:-8%;right:-16%}
 }
