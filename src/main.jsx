@@ -18,6 +18,7 @@ import './site.css';
 import './paper.css';
 import {Spill, Tape, Falling, StreetTools, Underline} from './Seams';
 import './seams.css';
+import './mobile.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
