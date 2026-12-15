@@ -6,8 +6,24 @@
   .mc-head h2{font-size:clamp(28px,8.4vw,38px);letter-spacing:-.045em;line-height:1}
 
   /* the stage: same cobalt box as desktop, cream linework */
-  .mc-stage{--blue:#f4efe3;--glass:#ffffff22;position:relative;flex:1 1 auto;min-height:300px;max-height:420px;border-radius:28px;background:#2424c8;color:#f4efe3;overflow:hidden;isolation:isolate}
-  .mc-stage::before{content:"";position:absolute;inset:auto -20% -40% -20%;height:70%;background:radial-gradient(closest-side,#4b4bf0,transparent);z-index:-1}
+  .mc-stage{position:relative;flex:1 1 auto;min-height:320px;max-height:440px;border-radius:28px;background:var(--blue);color:var(--cream);overflow:hidden;isolation:isolate}
+  .mc-stage .bc-word{font-size:clamp(76px,25vw,128px);top:46%;z-index:0}
+  .mc-cupwrap{position:absolute;left:50%;top:45%;height:70%;aspect-ratio:4/5;translate:-50% -50%;scale:var(--size);transform-origin:50% 90%;z-index:1;touch-action:pan-y;cursor:grab;transition:scale .45s cubic-bezier(.2,1.45,.42,1)}
+  .mc-cup{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 22px 20px rgba(0,0,0,.3))}
+  .mc-cupwrap .bc-name{font-size:20px;transition:opacity .15s}
+  .mc-stage .bc-badges{z-index:2}
+  .mc-stage .bc-badge{font-size:12px;padding:6px 10px}
+  .mc-stage .bc-badge-0{left:4%;top:9%} .mc-stage .bc-badge-1{right:4%;left:auto;top:13%}
+  .mc-stage .bc-badge-2{left:3%;top:27%} .mc-stage .bc-badge-3{right:3%;left:auto;top:31%}
+  .mc-stage .bc-badge-4{left:5%;top:45%} .mc-stage .bc-badge-5{right:5%;left:auto;top:49%}
+  .mc-stage .bc-badge-6{left:4%;top:61%} .mc-stage .bc-badge-7{left:36%;top:4%}
+  .mc-stage .bc-lid{width:17%;top:30%}
+  .mc-total{position:absolute;left:16px;bottom:14px;z-index:3;display:grid;gap:3px}
+  .mc-total small{font:700 10px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+  .mc-total b{font:800 30px/1 'Baloo 2',sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .mc-brewguy{position:absolute;right:-1%;bottom:-4%;width:82px;z-index:3;pointer-events:none}
+  .mc-brewguy img{display:block;width:100%;height:auto}
+  .mc-say{position:absolute;right:88%;bottom:64%;width:max-content;max-width:min(190px,48vw);margin:0;padding:7px 11px;border-radius:14px 14px 4px 14px;background:var(--cream);color:var(--blue);font:600 12px/1.3 Inter,sans-serif;box-shadow:0 5px 0 rgba(0,0,0,.18);transform-origin:100% 100%}
   .mc-price{position:absolute;left:18px;top:16px;right:40%;z-index:2;display:grid;gap:2px}
   .mc-price small{font:700 10px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
   .mc-price b{font:800 clamp(30px,9vw,40px)/1 'Baloo 2',sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -44,7 +60,7 @@
   .mc-fly{position:fixed;z-index:200;pointer-events:none;width:52px;height:52px;border-radius:50%;background:#f4efe3;border:2px solid #2424c8;color:#2424c8;display:grid;place-items:center;box-shadow:0 8px 18px #0004}
   .mc-fly svg{width:30px;height:30px}
   .mc-fly .mc-swatch{position:static;width:30px;height:30px}
-  .mc-splash{position:absolute;left:50%;top:30%;width:20px;height:20px;margin:-10px;border:3px solid #f4efe3;border-radius:50%;animation:mc-splash .55s ease-out forwards;pointer-events:none}
+  .mc-splash{position:absolute;left:50%;top:18%;width:20px;height:20px;margin:-10px;border:3px solid #f4efe3;border-radius:50%;animation:mc-splash .55s ease-out forwards;pointer-events:none}
   @keyframes mc-splash{to{transform:scale(7);opacity:0}}
 
   .mc-repeat{display:flex;align-items:center;gap:8px;font:600 13px/1.2 Inter,sans-serif;color:#2424c8;margin-bottom:8px}
@@ -77,7 +93,10 @@
   .mc-scale{transform-origin:160px 137px}
 }
 @media (max-width:700px) and (max-height:700px){
-  .mc-stage{min-height:230px}
+  .mc-stage{min-height:240px}
+  .mc-total b{font-size:24px}
+  .mc-brewguy{width:66px}
+  .mc-stage .bc-badge{font-size:10px;padding:5px 8px}
   .mc-head{padding-top:8px}
   .mc-head h2{font-size:26px}
   .mc-card{height:104px;width:100px}
@@ -96,7 +115,7 @@
   .mc-steam path:nth-child(3){animation-delay:1.2s}
   .mc-fall,.mc-brand{animation:mc-land .5s cubic-bezier(.25,1.5,.4,1) both}
   .mc-brand{animation-name:mc-seal}
-  .mc-brew{animation:mc-pop .4s cubic-bezier(.2,1.6,.4,1) both}
+  .mc-say{animation:mc-pop .4s cubic-bezier(.2,1.6,.4,1) both}
   .mc-fill,.mc-shot{transform-origin:160px 244px;animation:mc-rise .6s ease-out both}
   .mc-shot{transform-origin:160px 205px}
   .mc-milk{transform-origin:160px 88px;animation:mc-stir .7s ease-out both}
@@ -115,4 +134,10 @@
   .mc-preview:has(.mc-brand){inset:19% 0 19% 0}
   .mc-preview .mc-brand{position:absolute;inset:0;height:auto;width:auto;aspect-ratio:auto;margin:0;scale:1}
   .mc-preview .mc-brand>img:first-child{object-fit:contain}
+}
+@media (max-width:700px){
+  .mc-stage .bc-badge-0,.mc-stage .bc-badge-2,.mc-stage .bc-badge-4,.mc-stage .bc-badge-6{right:auto!important}
+  .mc-stage .bc-badge-1,.mc-stage .bc-badge-3,.mc-stage .bc-badge-5{left:auto!important}
+  .mc-stage .bc-badge-7{left:36%!important;right:auto!important}
+  .mc-say{max-width:min(170px,44vw)}
 }

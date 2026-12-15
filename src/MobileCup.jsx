@@ -1,6 +1,6 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {egp} from './cart-store';
-import CoffeeGlass, {milkFill} from './CoffeeGlass';
+import {milkFill} from './CoffeeGlass';
 import FoamArt from './FoamArt';
 import Marker from './Marker';
 import './mobile-cup.css';
@@ -50,13 +50,32 @@ function Price({value}) {
 
 export default function MobileCup({step, setStep, ticket, submit, nameEl, mobileCup, active, size, style, cup, name, art,
   setDrink, setSize, setMilk, setExtras, setStyle, writeName, setArt, orderUp, surprise, free, total, summary,
-  drinks, sizes, milks, toppings, busy, welcome, repeat, fresh, src}) {
+  drinks, sizes, milks, toppings, busy, welcome, repeat, fresh, src, frame, say: SAY}) {
   const {drink, milk, extras} = active;
   const tab = Math.min(step, 4), label = TABS[tab];
-  const [pour, setPour] = useState(0);
-  const target = useRef(null), rail = useRef(null);
-  const sealed = tab === 4;
+  const target = mobileCup, rail = useRef(null);
   const recipe = drinks[drink].name + ' · ' + summary;
+  const [line, setLine] = useState(null);
+  const talk = t => setLine({t, k: Math.random()});
+  const said = line ? line.t : LINES[label];
+
+  // The same turning 3D cup as desktop: a quick spin when the drink or cup changes, drag to turn.
+  const [f, setF] = useState(0);
+  const anim = useRef(0), drag = useRef(null), first = useRef(true);
+  useEffect(() => { for (let i = 0; i < 24; i++) new Image().src = frame(cup, i, 480); }, [cup]);
+  const turnTo = (from, to, ms) => {
+    cancelAnimationFrame(anim.current);
+    if (reduced()) { setF(((to % 24) + 24) % 24); return; }
+    const t0 = performance.now();
+    const step = t => { const k = Math.min(1, (t - t0) / ms), e = 1 - (1 - k) ** 3;
+      setF((((Math.round(from + (to - from) * e)) % 24) + 24) % 24); if (k < 1) anim.current = requestAnimationFrame(step); };
+    anim.current = requestAnimationFrame(step);
+  };
+  useEffect(() => { if (first.current) { first.current = false; return; } turnTo(0, 24, 800); }, [drink, cup]);
+  useEffect(() => () => cancelAnimationFrame(anim.current), []);
+  const down = e => { cancelAnimationFrame(anim.current); drag.current = {x: e.clientX, f}; e.currentTarget.setPointerCapture(e.pointerId); };
+  const move = e => { if (!drag.current) return; setF(((Math.round(drag.current.f - (e.clientX - drag.current.x) / 12) % 24) + 24) % 24); };
+  const up = () => { if (!drag.current) return; drag.current = null; turnTo(f, f > 12 ? 24 : 0, 400); };
 
   useEffect(() => { rail.current?.scrollTo({left: 0}); }, [tab]);
 
@@ -91,7 +110,7 @@ export default function MobileCup({step, setStep, ticket, submit, nameEl, mobile
 
   const card = (key, title, sub, pressed, pick, icon, swatch) =>
     <button key={key} type="button" className="mc-card" disabled={busy} aria-pressed={pressed}
-      onClick={e => { const was = pressed; pick(); toss(e, !was); }}>
+      onClick={e => { const was = pressed; pick(); toss(e, !was); }} data-say={key}>
       {swatch !== undefined ? <span className="mc-swatch" style={{background: swatch || 'none'}}/> : <Icon id={icon}/>}
       <b>{title}</b>{sub && <small>{sub}</small>}
     </button>;
@@ -101,20 +120,26 @@ export default function MobileCup({step, setStep, ticket, submit, nameEl, mobile
   return <div className="mc-panel">
     <div className="mc-head"><h2 id="bc-title">Build your <Marker>cup.</Marker></h2></div>
 
-    <div className="mc-stage" ref={mobileCup}>
-      <div className="mc-price"><small>Your cup</small><b aria-live="polite">{free ? 'FREE' : <Price value={total}/>}</b><span>{recipe}</span></div>
-      <div className="mc-preview" ref={target}>
-        {sealed ? <div className="mc-brand" style={{'--size': sizes[size][2]}}>
-          <img src={src} alt={recipe}/>
-          {name && <span dir="auto" ref={nameEl} key={name} className={'bc-name bc-name-' + cup} aria-hidden="true">{name}</span>}
-          {art && <img className="bc-lid" src={art} alt="Your foam drawing"/>}
-        </div> : <CoffeeGlass key={pour} drink={drink} milk={milk} extras={extras} scale={[.9, 1, 1.08][size]} label={recipe} pouring={pour > 0}/>}
+    <div className="mc-stage" data-cup={cup}>
+      <p className="bc-word" aria-hidden="true">{drinks[drink].word}</p>
+      <div className="mc-cupwrap" ref={target} style={{'--size': sizes[size][2]}}
+        onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
+        <img className="mc-cup" src={frame(cup, f, 480)} alt={recipe} draggable="false"/>
+        {name && <span dir="auto" ref={nameEl} key={name} className={'bc-name bc-name-' + cup} style={{opacity: f === 0 ? 1 : 0}} aria-hidden="true">{name}</span>}
       </div>
-      <p className="mc-brew" key={label}><img src="/brand/sipchaos-brandmark-sticker-cream.svg" alt=""/><span>{LINES[label]}</span></p>
+      {art && <img className="bc-lid" src={art} alt="Your foam drawing"/>}
+      <div className="bc-badges" aria-hidden="true">
+        {toppings.map(([k, , , tag], i) => extras[k] && <span key={k} className={'bc-badge bc-badge-' + i}>{tag}</span>)}
+      </div>
+      <div className="mc-total"><small>Your cup</small><b aria-live="polite">{free ? 'FREE' : <Price value={total}/>}</b></div>
+      <div className="mc-brewguy" aria-hidden="true">
+        <p key={line ? line.k : label} className="mc-say">{said}</p>
+        <img src="/assets/v2/brew-wave-480.webp" width="465" height="700" alt=""/>
+      </div>
     </div>
 
     <div className="mc-tabs" role="tablist" aria-label="Build steps">
-      {TABS.map((t, i) => <button key={t} role="tab" type="button" aria-selected={i === tab} onClick={() => setStep(i)}>{t}</button>)}
+      {TABS.map((t, i) => <button key={t} role="tab" type="button" aria-selected={i === tab} onClick={() => { setStep(i); setLine(null); }}>{t}</button>)}
     </div>
 
     <div className="mc-counter" role="tabpanel" aria-label={label}>
@@ -122,25 +147,25 @@ export default function MobileCup({step, setStep, ticket, submit, nameEl, mobile
         <button type="button" onClick={repeat}>Yes</button><button type="button" onClick={fresh}>New</button></div>}
       {tab < 4 ? <div className="mc-rail" ref={rail}>
         {tab === 0 && <>
-          {drinks.map((d, i) => card(d.id, d.name, egp(d.price), drink === i, () => { if (welcome) fresh(); setDrink(i); setPour(n => n + 1); }, d.id))}
-          <button type="button" className="mc-card mc-surprise" disabled={busy} onClick={surprise}><Icon id="surprise"/><b>{busy ? 'Pouring…' : 'Surprise me'}</b><small>Brew picks</small></button>
+          {drinks.map((d, i) => card(d.id, d.name, egp(d.price), drink === i, () => { if (welcome) fresh(); setDrink(i); talk(SAY.drink[d.id]); }, d.id))}
+          <button type="button" className="mc-card mc-surprise" disabled={busy} onClick={() => { surprise(); talk(SAY.surprise[Math.floor(Math.random() * SAY.surprise.length)]); }}><Icon id="surprise"/><b>{busy ? 'Pouring…' : 'Surprise me'}</b><small>Brew picks</small></button>
         </>}
-        {tab === 1 && sizes.map(([l, p], i) => card(l, ['Small', 'Medium', 'Large'][i] || l, p ? '+' + p : 'Base', size === i, () => setSize(i), 'cup'))
+        {tab === 1 && sizes.map(([l, p], i) => card(l, ['Small', 'Medium', 'Large'][i] || l, p ? '+' + p : 'Base', size === i, () => { setSize(i); talk(SAY.size[i]); }, 'cup'))
           .map((el, i) => React.cloneElement(el, {style: {'--cup': .62 + i * .19}}))}
-        {tab === 2 && milks.map(([l, p], i) => card(l, l, p ? '+' + p : 'Free', milk === i, () => setMilk(i), null, milkFill[i] ?? ''))}
-        {tab === 3 && toppings.map(([id, l, p]) => card(id, l, p ? '+' + p : 'Free', !!extras[id], () => setExtras({...extras, [id]: !extras[id]}), id))}
+        {tab === 2 && milks.map(([l, p], i) => card(l, l, p ? '+' + p : 'Free', milk === i, () => { setMilk(i); talk(SAY.milk[i]); }, null, milkFill[i] ?? ''))}
+        {tab === 3 && toppings.map(([id, l, p]) => card(id, l, p ? '+' + p : 'Free', !!extras[id], () => { const on = !extras[id]; setExtras({...extras, [id]: on}); talk(on ? SAY.extra[id] : `Fine, no ${l.toLowerCase()}.`); }, id))}
       </div> : <div className="mc-sign">
         <input dir="auto" className="bc-input" value={name} maxLength={18} placeholder="Name on the cup" aria-label="Name on the cup" onChange={writeName}/>
         <div className="mc-styles">{['House pick', 'Cobalt', 'Cream'].map((l, i) => {
           const v = ['auto', 'A', 'S'][i];
-          return <button key={l} type="button" aria-pressed={style === v} onClick={() => setStyle(v)}>{l}</button>;
+          return <button key={l} type="button" aria-pressed={style === v} onClick={() => { setStyle(v); talk(SAY.style[v]); }}>{l}</button>;
         })}</div>
         <FoamArt art={art} onSave={setArt}/>
       </div>}
     </div>
 
     <div className="mc-bar">
-      {tab < 4 && <button type="button" className="mc-skip" onClick={() => setStep(tab + 1)}>{TABS[tab + 1]} →</button>}
+      {tab < 4 && <button type="button" className="mc-skip" onClick={() => { setStep(tab + 1); setLine(null); }}>{TABS[tab + 1]} →</button>}
       <button type="button" className="mc-next" ref={submit} disabled={busy} onClick={orderUp}>
         Order up · <span>{free ? 'FREE' : egp(total)}</span>
       </button>

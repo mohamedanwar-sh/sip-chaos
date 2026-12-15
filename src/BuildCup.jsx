@@ -358,7 +358,7 @@ export default function BuildCup({pendingFlight, ref}) {
       setDrink, setSize, setMilk, setExtras, setStyle, writeName, setArt, orderUp, surprise, free, total, summary}}
       drinks={DRINKS} sizes={SIZES} milks={MILKS} toppings={EXTRAS} busy={!!preview}
       welcome={welcome && savedOnArrival} repeat={() => { same(); setStep(4); }} fresh={fresh}
-      src={frame(cup, 0, 480)} />
+      src={frame(cup, 0, 480)} frame={frame} say={SAY} />
   </section>;
 
   return <section ref={root} id="build" className="bc street-paper" aria-labelledby="bc-title">
