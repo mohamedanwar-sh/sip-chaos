@@ -97,7 +97,7 @@ export default function Closing({onAnother}) {
       const hero = q('.cl-hero')[0], slot = q('.cl-slot-cup')[0], pct = q('.cl-pct b')[0];
       // where the big cup has to land: the empty slot on the wall, measured from layout (transforms ignored)
       const land = () => {
-        const sx = slot.offsetLeft + slot.offsetWidth / 2, sy = slot.offsetTop + slot.offsetHeight / 2;
+        const wall = slot.offsetParent; const sx = wall.offsetLeft + slot.offsetLeft + slot.offsetWidth / 2, sy = wall.offsetTop + slot.offsetTop + slot.offsetHeight / 2;
         const hx = hero.offsetLeft + hero.offsetWidth / 2, hy = hero.offsetTop + hero.offsetHeight / 2;
         return {x: sx - hx, y: sy - hy, s: slot.offsetHeight / hero.offsetHeight};
       };

@@ -105,3 +105,23 @@
 .cl-foot{pointer-events:none}.cl-foot .cl-again{pointer-events:auto}
 .cl-wall{will-change:transform,opacity;backface-visibility:hidden}
 .cl-hero .cl-liquid{z-index:2}.cl-hero .cl-name{z-index:1}.cl-hero .cl-you{z-index:3}
+
+/* the wall sits in its own clear band between the title and the button, so every cup reads in full colour */
+@media (min-width:761px){
+  .cl-wall{top:19%;bottom:15%;grid-template-rows:repeat(4,1fr);background:repeating-linear-gradient(180deg,transparent 0 calc(25% - 6px),var(--blue) calc(25% - 6px) 25%)}
+  .cl-slot{grid-column:6;grid-row:2}
+  .cl-c:nth-of-type(n+48){display:none}
+  .cl-veil{display:none}
+  .cl-title{font-size:clamp(52px,6.6vw,120px)}
+  .cl-end{padding:2.2% 4% 2.2%}
+}
+/* phone: the wall gets its own clear band between the title and the button, so every cup reads in full colour */
+@media (max-width:760px){
+  .cl-wall{top:24%;bottom:18%;padding:0 3vw;grid-template-rows:repeat(4,1fr);background:repeating-linear-gradient(180deg,transparent 0 calc(25% - 4px),var(--blue) calc(25% - 4px) 25%)}
+  .cl-slot{grid-column:3;grid-row:2}
+  .cl-c:nth-of-type(n+20){display:none}
+  .cl-veil{display:none}
+  .cl-title{font-size:clamp(44px,13vw,64px)}
+  .cl-end{padding:9% 5% 6%}
+  .cl-hero .cl-you,.cl-slot .cl-you{top:-8%;right:-16%}
+}
