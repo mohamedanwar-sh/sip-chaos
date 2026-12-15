@@ -10,6 +10,13 @@ import {cartAddCustom, egp} from './cart-store';
 import {setLastOrder, savedOnArrival} from './order-store';
 import {shareCup} from './story-card';
 import './build-cup.css';
+import MobileCup from './MobileCup';
+
+const phone = matchMedia('(max-width: 700px)');
+function watchPhone(change) {
+  phone.addEventListener('change', change);
+  return () => phone.removeEventListener('change', change);
+}
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -25,6 +32,8 @@ const SIZES = [['S', 0, .84], ['M', 15, 1], ['L', 25, 1.12]];
 const MILKS = [['Whole', 0], ['Skim', 0], ['Oat', 15], ['Almond', 20], ['Coconut', 20], ['None', 0]];
 const EXTRAS = [['shot', 'Extra shot', 20, '+1 SHOT'], ['caramel', 'Caramel', 15, 'CARAMEL'], ['vanilla', 'Vanilla', 15, 'VANILLA'], ['hazelnut', 'Hazelnut', 15, 'HAZELNUT'],
   ['cream', 'Whipped cream', 15, 'WHIP!'], ['cinnamon', 'Cinnamon', 5, 'CINNAMON'], ['ice', 'Extra ice', 0, 'ICE ICE'], ['chaos', 'Chaos dust', 10, 'CHAOS ✦']];
+const PHONE_EXTRAS = {};
+const DESKTOP_EXTRAS = {chaos: true};
 const N = 24;
 const saved = savedOnArrival?.config;
 const canRepeat = saved && [saved.drink, saved.size, saved.milk].every(Number.isInteger)
@@ -49,15 +58,23 @@ function Choice({label, step, children}) {
 }
 
 export default function BuildCup({pendingFlight, ref}) {
+  const mobile = React.useSyncExternalStore(watchPhone, () => phone.matches);
+  const [step, setStep] = useState(0);
+  const mobileCup = useRef(null);
   const root = useRef(null), canvas = useRef(null), imgs = useRef({}), st = useRef({cup: 'A', f: 0});
   const spin = useRef(null), drag = useRef(null);
   const stamps = useStamps();
   const free = stamps === 5;
   const receipt = useRef(null), submit = useRef(null), nameTimer = useRef(null);
   const [drink, setDrink] = useState(0);
-  const [size, setSize] = useState(1);
-  const [milk, setMilk] = useState(2);
-  const [extras, setExtras] = useState({chaos: true});
+  // Keep the original desktop defaults. A fresh phone order starts at the menu price.
+  const [chosenSize, setSize] = useState(null);
+  const [chosenMilk, setMilk] = useState(null);
+  const [chosenExtras, setExtras] = useState(null);
+  const size = chosenSize ?? (mobile ? 0 : 1);
+  const black = ['grind', 'cold'].includes(DRINKS[drink].id);
+  const milk = chosenMilk ?? (mobile ? (black ? 5 : 0) : 2);
+  const extras = chosenExtras ?? (mobile ? PHONE_EXTRAS : DESKTOP_EXTRAS);
   const [style, setStyle] = useState('auto');
   const [name, setName] = useState('');
   const [art, setArt] = useState(null);
@@ -86,17 +103,21 @@ export default function BuildCup({pendingFlight, ref}) {
   };
   // Prioritize the two visible fronts. Load rotation frames only for the active cup.
   useEffect(() => {
-    const w = matchMedia('(max-width: 700px)').matches ? 480 : 800;
+    if (mobile) return;
+    const w = 800;
+    st.current = {cup, f: 0};
     canvas.current.width = w; canvas.current.height = w * 1.25;
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); loadFrames(st.current.cup); } }, {rootMargin: '1200px 0px'});
     io.observe(root.current);
     return () => {
       io.disconnect();
       spin.current?.kill();
+      spin.current = null;
       gsap.killTweensOf(st.current);
       for (const list of Object.values(imgs.current)) list.forEach(img => { img.onload = null; });
+      imgs.current = {};
     };
-  }, []);
+  }, [mobile]);
   const loadFrames = (active, rotating = !reduce()) => {
     const width = canvas.current.width;
     const load = (cc, f) => {
@@ -119,6 +140,7 @@ export default function BuildCup({pendingFlight, ref}) {
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   // half turn away, swap the cup out of sight, half turn back
   const turn = (nextCup, dir = 1) => {
+    if (!canvas.current) return;
     loadFrames(nextCup);
     const s = st.current;
     spin.current?.kill(); gsap.killTweensOf(s);
@@ -133,23 +155,26 @@ export default function BuildCup({pendingFlight, ref}) {
   useEffect(() => { if (first.current) { first.current = false; return; } turn(cup, drink % 2 ? -1 : 1); }, [drink, cup]);
 
   useGSAP(() => {
+    if (mobile) return;
     gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
       gsap.from('.bc-step', {y: 40, opacity: 0, stagger: .08, duration: .7, ease: 'power3.out', scrollTrigger: {trigger: '.bc-form', start: 'top 80%', once: true}});
       gsap.from('.bc-stage', {clipPath: 'inset(12% 12% 12% 12% round 40px)', duration: 1.1, ease: 'power3.out', scrollTrigger: {trigger: '.bc-stage', start: 'top 85%', once: true}});
     });
-  }, {scope: root});
+  }, {scope: root, dependencies: [mobile], revertOnUpdate: true});
 
   // size: the whole cup grows or shrinks
   useGSAP(() => {
+    if (mobile) return;
     gsap.to('.bc-cupwrap', {scale: SIZES[size][2], duration: reduce() ? 0 : .6, ease: 'back.out(2)'});
-  }, {scope: root, dependencies: [size]});
+  }, {scope: root, dependencies: [size, mobile]});
 
   // price counts up / down
   useEffect(() => {
+    if (mobile) return;
     const tween = gsap.to(shown.current, {v: total, duration: reduce() ? 0 : .5, ease: 'power2.out', snap: {v: 1},
       onUpdate: () => { if (priceEl.current) priceEl.current.textContent = egp(shown.current.v); }});
     return () => tween.kill();
-  }, [total]);
+  }, [total, mobile]);
 
   // the name: shrink it until it fits across the front of the cup, never wrap
   const nameEl = useRef(null);
@@ -157,7 +182,7 @@ export default function BuildCup({pendingFlight, ref}) {
     const el = nameEl.current; if (!el) return;
     const fit = () => {
       if (!el.isConnected) return;
-      el.style.visibility = Math.round(st.current.f) % N === 0 ? '' : 'hidden';
+      el.style.visibility = mobile || Math.round(st.current.f) % N === 0 ? '' : 'hidden';
       el.style.fontSize = '';
       const box = el.parentElement.clientWidth * .4, w = el.scrollWidth;
       if (w > box) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * box / w) + 'px';
@@ -165,7 +190,7 @@ export default function BuildCup({pendingFlight, ref}) {
     fit(); document.fonts?.ready.then(fit);
     const ro = new ResizeObserver(fit); ro.observe(el.parentElement);
     return () => ro.disconnect();
-  }, [name]);
+  }, [name, mobile, step]);
   useEffect(() => {
     if (!nameEl.current || reduce()) return;
     const tween = gsap.fromTo(nameEl.current, {clipPath: 'inset(0 100% 0 0)'}, {clipPath: 'inset(0 0% 0 0)', duration: .5, ease: 'power1.out'});
@@ -206,7 +231,7 @@ export default function BuildCup({pendingFlight, ref}) {
     const key = [free ? 'reward' : 'cup', d.id, size, milk, cup, ...EXTRAS.filter(([k]) => extras[k]).map(([k]) => k), who].join(':');
     if (!reduce()) {
       pendingFlight.current = {
-        origin: canvas.current.getBoundingClientRect(),
+        origin: (mobile ? mobileCup : canvas).current.getBoundingClientRect(),
         src: frame(cup, 0, 480), cup, name: name.trim(), art,
       };
     }
@@ -223,6 +248,10 @@ export default function BuildCup({pendingFlight, ref}) {
     setOrder({no, who, art, cup, d: d.name, summary, total: paid, count, lines});
   };
   const revealStage = () => {
+    if (mobile) {
+      root.current.scrollIntoView({behavior: 'instant'});
+      return;
+    }
     const stage = root.current.querySelector('.bc-stage');
     const box = stage.getBoundingClientRect();
     const frame = stage.parentElement;
@@ -238,6 +267,11 @@ export default function BuildCup({pendingFlight, ref}) {
   }, [order]);
   const again = (focus = true) => {
     placed.current = false;
+    if (mobile) {
+      setStep(0);
+      setSize(null); setMilk(null); setExtras(null);
+      setName(''); setStyle('auto'); setArt(null);
+    }
     setReturned(true);
     setOrder(null);
     talk(free ? "This one's on me." : 'What are we drinking?');
@@ -273,7 +307,7 @@ export default function BuildCup({pendingFlight, ref}) {
     if (timer.current || preview || placed.current) return;
     clearTimeout(nameTimer.current);
     const grid = root.current.querySelector('.bc-grid');
-    if (grid.getBoundingClientRect().top > 155 && innerWidth > 860) {
+    if (grid && innerWidth > 860 && grid.getBoundingClientRect().top > 155) {
       grid.scrollIntoView({block:'start', behavior: reduce() ? 'instant' : 'smooth'});
     }
     setWelcome(false);
@@ -304,6 +338,29 @@ export default function BuildCup({pendingFlight, ref}) {
   const active = preview || {drink, milk, extras};
   const pill = (pressed, onClick, label, extra) => <button type="button" key={label} disabled={!!preview} className="bc-pill" aria-pressed={pressed} onClick={onClick}>{label}{extra != null && extra > 0 && <small>+{extra}</small>}</button>;
 
+  const writeName = e => (typed.current = true) && setName(e.target.value.replace(/[\uFE00-\uFE0F]|[^\p{L}\p{M}\p{N} .'-]/gu, '').trimStart());
+  const ticket = order && <div className="bc-receipt" ref={receipt} tabIndex={-1} role="region" aria-label="Order receipt">
+    <p className="bc-r-head">{order.art && <img className="bc-r-art" src={order.art} alt="Your foam drawing" />}<b>SIP CHAOS</b><span>ORDER #{order.no} · BARISTA: BREW</span></p>
+    <p className="bc-r-for"><span>for: <bdi>{order.who}</bdi></span><span className="bc-stamp">ORDER UP!</span></p>
+    <ul>{order.lines.map(([l, p]) => <li key={l}><span>{l}</span><i /><span>{p ? p : '—'}</span></li>)}</ul>
+    <p className="bc-r-total"><span>TOTAL</span><b>{order.total ? egp(order.total) : 'FREE'}</b></p>
+    <p className="bc-r-note">added to your bag · pick up at the kiosk</p>
+    <StampCard count={order.count} />
+    <div className="bc-actions">
+      <button type="button" className="bc-share" onClick={share}>Share your cup</button>
+      <button type="button" className="bc-again" onClick={() => again()}>Another one?</button>
+    </div>
+    {shareNote && <p className="bc-share-note" role="status">{shareNote}</p>}
+  </div>;
+
+  if (mobile) return <section ref={root} id="build" className="bc mc" aria-labelledby="bc-title">
+    <MobileCup {...{step, setStep, ticket, submit, nameEl, mobileCup, active, size, style, cup, name, art,
+      setDrink, setSize, setMilk, setExtras, setStyle, writeName, setArt, orderUp, surprise, free, total, summary}}
+      drinks={DRINKS} sizes={SIZES} milks={MILKS} toppings={EXTRAS} busy={!!preview}
+      welcome={welcome && savedOnArrival} repeat={() => { same(); setStep(3); }} fresh={fresh}
+      src={frame(cup, 0, 480)} />
+  </section>;
+
   return <section ref={root} id="build" className="bc street-paper" aria-labelledby="bc-title">
     <div className="bc-head">
       <p className="eyebrow">02 · Order</p>
@@ -331,19 +388,7 @@ export default function BuildCup({pendingFlight, ref}) {
           </div>
           <div className="bc-total"><small>Your cup</small><b><span className={free ? 'bc-was' : ''} ref={priceEl}>{egp(total)}</span>{free && ' FREE'}</b><span>{summary}</span></div>
 
-          {order && <div className="bc-receipt" ref={receipt} tabIndex={-1} role="region" aria-label="Order receipt">
-            <p className="bc-r-head">{order.art && <img className="bc-r-art" src={order.art} alt="Your foam drawing" />}<b>SIP CHAOS</b><span>ORDER #{order.no} · BARISTA: BREW</span></p>
-            <p className="bc-r-for"><span>for: <bdi>{order.who}</bdi></span><span className="bc-stamp">ORDER UP!</span></p>
-            <ul>{order.lines.map(([l, p]) => <li key={l}><span>{l}</span><i /><span>{p ? p : '—'}</span></li>)}</ul>
-            <p className="bc-r-total"><span>TOTAL</span><b>{order.total ? egp(order.total) : 'FREE'}</b></p>
-            <p className="bc-r-note">added to your bag · pick up at the kiosk</p>
-            <StampCard count={order.count} />
-            <div className="bc-actions">
-              <button type="button" className="bc-share" onClick={share}>Share your cup</button>
-              <button type="button" className="bc-again" onClick={() => again()}>Another one?</button>
-            </div>
-            {shareNote && <p className="bc-share-note" role="status">{shareNote}</p>}
-          </div>}
+          {ticket}
         </div>
 
       </div>
@@ -362,13 +407,13 @@ export default function BuildCup({pendingFlight, ref}) {
         </Choice>
         <Choice step="2" label="Size">{SIZES.map(([l, p], i) => pill(size === i, () => { setSize(i); talk(SAY.size[i]); }, l, p))}</Choice>
         <Choice step="3" label="Milk">{MILKS.map(([l, p], i) => pill(active.milk === i, () => { setMilk(i); talk(SAY.milk[i]); }, l, p))}</Choice>
-        <Choice step="4" label="Extras">{EXTRAS.map(([k, l, p]) => pill(!!active.extras[k], () => { const on = !extras[k]; setExtras(x => ({...x, [k]: on})); talk(on ? (k === 'shot' && d.id === 'grind' ? 'Triple shot? You okay?' : SAY.extra[k]) : `Fine, no ${l.toLowerCase()}.`); }, l, p))}</Choice>
+        <Choice step="4" label="Extras">{EXTRAS.map(([k, l, p]) => pill(!!active.extras[k], () => { const on = !extras[k]; setExtras({...extras, [k]: on}); talk(on ? (k === 'shot' && d.id === 'grind' ? 'Triple shot? You okay?' : SAY.extra[k]) : `Fine, no ${l.toLowerCase()}.`); }, l, p))}</Choice>
         <Choice step="5" label="Cup">
           {[['auto', 'House pick'], ['A', 'Cobalt'], ['S', 'Cream']].map(([v, l]) => pill(style === v, () => { setStyle(v); talk(SAY.style[v]); }, l))}
         </Choice>
         <fieldset className="bc-step"><legend><span>6</span>Name on the cup</legend>
           <input dir="auto" readOnly={!!preview} className="bc-input" value={name} maxLength={18} placeholder="Brew will spell it wrong" aria-label="Name to write on the cup"
-            onChange={e => (typed.current = true) && setName(e.target.value.replace(/[\uFE00-\uFE0F]|[^\p{L}\p{M}\p{N} .'-]/gu, '').trimStart())} />
+            onChange={writeName} />
         </fieldset>
         <FoamArt art={art} disabled={!!preview} onSave={value => {
           setArt(value);

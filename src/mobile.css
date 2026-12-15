@@ -1,14 +1,7 @@
 /* Phone pass: one voice, one focus per screen. Desktop is untouched. */
 @media (max-width:700px){
-  /* Brew already talks inside the cup stage; the corner peek only covers buttons on a phone */
+  /* Keep the phone builder clear of floating controls. */
   .bp,.street-top{display:none!important}
-
-  /* Build your cup: a calmer, shorter stage so the choices get the screen */
-  .bc-stage{height:38svh;min-height:290px}
-  .bc-word{display:none}
-  .bc-badge{display:none}
-  .bc-brew{width:64px;bottom:-3%}
-  .bc-say{bottom:58%;right:92%;max-width:46vw}
 
   /* decoration that crossed headings on a narrow screen */
   .seam-skate,.seam-steam{display:none}
@@ -18,15 +11,4 @@
   /* even breathing room between sections */
   .seam-tape{height:110px}
   .seam-fall{height:90px}
-}
-
-/* Phone: the pinned cup is a compact preview, the choices own the screen */
-@media (max-width:700px){
-  .bc-stage-frame{top:60px;padding-block:6px}
-  .bc-stage{height:27svh;min-height:200px;max-height:250px;border-radius:20px}
-  .bc-total{left:14px;bottom:10px}
-  .bc-total small{font-size:9px}
-  .bc-total b{font-size:22px}
-  .bc-brew{width:54px;right:0;bottom:-4%}
-  .bc-say{display:none}
 }
