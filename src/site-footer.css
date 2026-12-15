@@ -1,0 +1,68 @@
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* FAQ */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:6%;padding:110px 4.5%;background:var(--cream);border-top:1.5px solid var(--ink)}
+.faq h2{font-size:clamp(52px,6.4vw,104px);line-height:.88;letter-spacing:-.05em;margin-top:16px}
+.faq-list details{border-bottom:1.5px solid var(--ink)}
+.faq-list details:first-child{border-top:1.5px solid var(--ink)}
+.faq-list summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.02em}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary span{position:relative;width:22px;height:22px;flex:none}
+.faq-list summary span::before,.faq-list summary span::after{content:'';position:absolute;left:0;top:10px;width:22px;height:2.5px;background:currentColor;transition:transform .3s}
+.faq-list summary span::after{transform:rotate(90deg)}
+.faq-list details[open] summary span::after{transform:rotate(0)}
+.faq-list details p{padding:0 0 26px;font-size:16px;line-height:1.6;max-width:56ch}
+/* Club */
+.club-cta{position:relative;background:var(--ink);color:var(--cream);padding:110px 4.5%;display:grid;grid-template-columns:minmax(0,320px) minmax(0,620px);justify-content:center;align-items:center;gap:30px;overflow:hidden}
+.club-copy{text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
+.club-kicker{font-family:'Sedgwick Ave Display',cursive;font-size:22px;color:var(--cream);transform:rotate(-3deg)}
+.club-cta h2{font-size:clamp(48px,6vw,92px);line-height:.88;letter-spacing:-.05em}
+.club-copy>p:not(.club-kicker){font-size:16px;line-height:1.6;opacity:.85;max-width:44ch}
+.club-form{display:flex;width:100%;max-width:520px;background:var(--cream);border-radius:99px;padding:6px;margin-top:8px}
+.club-form input{flex:1;min-width:0;border:0;background:none;padding:0 20px;font:inherit;font-size:16px;color:var(--ink);outline:none}
+.club-form button{border:0;background:var(--blue);color:var(--cream);border-radius:99px;padding:15px 24px;font-weight:700;min-height:50px;white-space:nowrap}
+.club-form button:hover{background:#1a1a9a}
+.club-form:focus-within{outline:3px solid #9c9cff;outline-offset:4px}
+.club-done{font-family:'Sedgwick Ave Display',cursive;font-size:20px;color:var(--cream);max-width:30ch}
+.club-bean{width:100%;max-width:260px;height:auto;justify-self:center}
+.club-bean{transform:rotate(-10deg)}
+/* Receipt footer */
+.site-footer{background:var(--blue);color:var(--cream);padding:0 4.5% 26px;position:relative;overflow:hidden}
+.receipt{position:relative;z-index:2;width:min(760px,100%);margin:0 auto;background:#fff;color:var(--ink);padding:34px 40px 46px;transform-origin:50% 0;box-shadow:0 30px 60px rgba(0,0,0,.25);font-family:ui-monospace,'SFMono-Regular',Menlo,monospace}
+.receipt-head{text-align:center;display:flex;flex-direction:column;gap:6px;font-size:12px;letter-spacing:.12em;padding-bottom:22px;border-bottom:2px dashed #bbb}
+.receipt-head b{font-family:'Baloo 2',sans-serif;font-size:42px;letter-spacing:-.03em;line-height:1}
+.receipt-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:26px 0;border-bottom:2px dashed #bbb}
+.receipt-cols h3{font-family:inherit;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+.receipt-cols ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.receipt-cols a{font-size:13px;display:flex;gap:6px;align-items:baseline}
+.receipt-cols a i{flex:1;border-bottom:1.5px dotted #bbb;transform:translateY(-3px);min-width:6px}
+.receipt-cols a:hover span{background:var(--ink);color:#fff}
+.receipt-total{display:flex;justify-content:space-between;padding:18px 0 8px;font-size:16px;font-weight:700;letter-spacing:.06em}
+.receipt-barcode{height:46px;margin:12px auto 0;width:70%;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 9px,var(--ink) 9px 10px,transparent 10px 13px)}
+.receipt-hand{text-align:center;font-family:'Sedgwick Ave Display',cursive;font-size:17px;color:var(--blue);margin-top:14px}
+.receipt-teeth{position:absolute;left:0;bottom:-18px;width:100%;height:20px}
+.footer-word{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:min(19vw,300px);letter-spacing:-.06em;line-height:.8;text-align:center;margin:60px 0 26px;white-space:nowrap;overflow:hidden}
+.footer-word span{display:inline-block}
+.footer-bar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;border-top:1px solid rgba(245,241,232,.4);padding-top:20px}
+.footer-bar a{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:900px){
+  .faq{grid-template-columns:1fr;padding:80px 5%}
+  .club-cta{grid-template-columns:1fr;padding:80px 6%}
+  .club-bean{display:none}
+  .club-form{flex-direction:column;border-radius:22px;gap:6px}
+  .club-form input{padding:14px 16px}
+  .receipt{padding:26px 20px 38px}
+  .receipt-cols{grid-template-columns:1fr 1fr}
+  .footer-bar{flex-direction:column}
+}
+
+.receipt-logo{width:min(240px,70%);height:auto;margin:0 auto 6px;display:block}
+
+#club-demo{line-height:1.5;color:var(--cream);min-height:1.5em}
+@media(max-width:800px){.receipt-cols>div:last-child{grid-column:1/-1}.receipt-cols>div:last-child ul{grid-template-columns:1fr 1fr;column-gap:24px}}
+
+.faq-brew{display:block;width:min(300px,70%);height:auto;margin-top:36px;color:var(--blue)}
+@media(max-width:800px){.faq-brew{width:180px;margin:20px auto 0}}
+
+.receipt-order{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:baseline;margin:14px 0 0;padding-top:12px;border-top:1px dashed #999;font:600 13px/1.4 ui-monospace,Menlo,monospace}
+.receipt-order i{border-bottom:1px dotted #aaa}
+.receipt-order small{grid-column:1/-1;opacity:.6;font-size:11px}

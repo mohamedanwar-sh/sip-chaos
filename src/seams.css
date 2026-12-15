@@ -1,0 +1,75 @@
+/* A single pen across the five joins. */
+.seam,.street-top,.street-underline{color:var(--blue)}
+.seam{position:relative;pointer-events:none}
+.seam svg,.street-top svg,.street-underline{display:block;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round}
+.seam svg{width:100%;height:100%;overflow:visible;stroke-width:4}
+.seam svg>path:not(.drip){vector-effect:non-scaling-stroke}
+.hx-cream{background:var(--blue)}
+.seam-spill{height:clamp(58px,6.6vw,110px);margin-top:-1px;overflow:clip}
+.seam-spill .drip{stroke-width:28}
+.seam-spill .drip:last-child{stroke-width:35}
+.counter{padding-top:clamp(105px,10vw,164px)}
+.seam-skate{position:absolute;width:36%;height:clamp(230px,20vw,302px);top:8px;left:8%}
+.seam-skate svg,.seam-tape svg{stroke-width:3.5}
+.seam-skate svg+svg{display:none}
+.counter-route{position:relative}
+.seam-steam{position:absolute;top:0;left:0;width:100%;height:calc(100% + 64px + clamp(72px,8vw,120px) + 34px);overflow:clip;z-index:1}
+.steam-keyline{stroke:var(--cream);stroke-width:8}
+.seam-tape{height:calc(130px + 7vw);overflow:clip}
+.seam-tape svg{position:absolute;left:11%;bottom:4px;width:clamp(112px,12%,190px);height:37%}
+.street-tape{position:absolute;top:37%;left:-3%;width:106%;transform:translateY(-50%) rotate(-3deg);background:var(--blue);color:var(--cream);pointer-events:auto}
+.street-tape>div{display:flex;width:max-content;animation:street-roll 30s linear infinite}
+.street-tape:hover>div{animation-play-state:paused}
+.street-tape span{display:block;white-space:pre;font:400 clamp(24px,3.1vw,62px)/1 'Sedgwick Ave Display',cursive;padding:.47em 0 .37em;word-spacing:.15em}
+@keyframes street-roll{to{transform:translateX(-50%)}}
+.seam-fall{height:clamp(120px,11vw,182px);overflow:clip}
+.seam-fall svg{position:absolute;width:clamp(28px,3vw,48px);height:auto;stroke-width:3.4}
+.street-drop:nth-child(1){left:12%;top:20%;rotate:-18deg}
+.street-drop:nth-child(2){left:33%;top:59%;rotate:12deg}
+.street-drop:nth-child(3){right:34%;top:21%;rotate:18deg}
+.street-drop:nth-child(4){right:12%;top:48%;rotate:12deg}
+
+/* Paper texture is confined to cream gutters and clear space. */
+.street-paper{isolation:isolate}
+.bc.street-paper{position:relative}
+.promise.street-paper{position:relative}
+@media(prefers-reduced-motion:no-preference) and (min-height:580px) and (prefers-contrast:no-preference) and (forced-colors:none){.promise.street-paper{position:sticky}}
+.street-paper::before,.street-paper::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+.street-paper::before{opacity:.067;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg stroke='%232424c8' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round' transform='rotate(-9 90 90)'%3E%3Cpath d='M26 26l6 4 4-7 4 7 6-5-2 12-16 1zM129 62c-19-12-7-21 0-12 7-10 18 0 0 12zM78 113c-10-8 6-24 13-15 8 8-6 22-13 15m0 0c11-4 1-10 13-15M25 144c-8-8 10-9 2-18M135 139l3 7 7 1-6 4 1 7-6-4-6 4 2-7-6-5 8-1z'/%3E%3C/g%3E%3C/svg%3E") repeat;mask-image:linear-gradient(90deg,#000 3%,transparent 4%,transparent 96%,#000 97%),linear-gradient(#000,transparent 16px,transparent calc(100% - 16px),#000)}
+.street-paper::after,.counter::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.032;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23111' filter='url(%23g)' d='M0 0h120v120H0z'/%3E%3C/svg%3E")}
+.bc.street-paper::before,.bc.street-paper::after{mask-image:linear-gradient(90deg,#000 3%,transparent 4%,transparent 96%,#000 97%),linear-gradient(#000,transparent 60px,transparent calc(100% - 70px),#000)}
+.bc.street-paper::before{background-position:0 0}
+@media(prefers-reduced-motion:reduce),(max-height:579px){.promise.street-paper::before{mask-image:linear-gradient(#000,transparent 54px,transparent calc(100% - 54px),#000)}}
+.street-underline{position:absolute;width:100%;height:8px;bottom:-2px;left:0;stroke-width:3;stroke-dasharray:1 2;stroke-dashoffset:1.02;transition:stroke-dashoffset .25s ease-out;pointer-events:none}
+nav a:is(:hover,:focus-visible) .street-underline{stroke-dashoffset:0}
+.receipt-cols a span{position:relative}
+.receipt-cols a:hover span{color:var(--blue);background:none}
+.receipt-cols .street-underline{bottom:-6px;height:6px}
+.street-top{position:fixed;bottom:14px;right:12px;width:46px;height:46px;border:2px solid var(--blue);border-radius:50%;background:var(--cream);padding:0;z-index:12}
+.street-top svg{width:100%;height:100%;stroke-width:2.7;overflow:visible}
+.street-top .top-steam{opacity:0}
+.street-top:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.street-cursor{position:fixed;top:0;left:0;pointer-events:none;z-index:60}
+.street-cursor i{position:absolute;top:0;left:0;width:5px;height:5px;background:var(--blue);border-radius:50%;opacity:0}
+@media(max-width:800px){
+  .seam svg{stroke-width:2.8}
+  .seam-spill .drip{stroke-width:34}
+  .seam-skate{left:3%;width:44%;height:218px;top:0}
+  @media(prefers-reduced-motion:no-preference) and (min-height:740px) and (max-width:430px) and (prefers-contrast:no-preference) and (forced-colors:none){
+    .seam-skate{height:calc(218px + 11svh);top:-11svh}
+  }
+  .seam-skate svg:first-child{display:none}
+  .seam-skate svg+svg{display:block}
+  .seam-skate path[mask],.seam-tape path[mask]{stroke-dasharray:4 8}
+  .seam-steam{height:calc(100% + 40px + 72px + 42px)}
+  .steam-keyline{stroke-width:5}
+  .seam-tape{height:126px}
+  .seam-tape svg{left:48%;width:82px;height:47%}
+  .site-nav a{width:fit-content}
+  .promise.street-paper::before{mask-image:linear-gradient(#000,transparent 54px,transparent calc(100% - 54px),#000)}
+}
+@media(prefers-reduced-motion:reduce){
+  .street-tape>div{animation:none}
+  .street-cursor{display:none}
+  .street-underline{transition:none}
+}

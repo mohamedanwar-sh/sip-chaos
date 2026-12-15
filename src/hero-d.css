@@ -1,0 +1,40 @@
+.hx{position:relative;background:var(--blue);color:var(--cream)}
+.hx-stage{position:relative;height:calc(100svh - var(--hx-head,72px));min-height:540px;overflow:hidden;background:var(--blue)}
+.hx-top{position:absolute;inset:22px 4.5% auto;display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;z-index:3}
+.hx-word-wrap{position:absolute;left:0;right:0;top:9%;z-index:1}
+.hx-word{display:flex;justify-content:center;gap:.22em;margin:0;font:800 min(19.5vw,40svh,340px)/.86 'Baloo 2',sans-serif;letter-spacing:-.055em;white-space:nowrap}
+.hx-line{display:flex;align-items:center}
+.hx-l{display:inline-block;transform-origin:50% 90%}
+.hx-l-o{width:.74em;height:.74em;margin:0 .02em 0 .03em;transform:translateY(.02em)}
+.hx-o{display:block;width:100%;height:100%;color:var(--cream)}
+.hx-brew{position:absolute;left:50%;bottom:2%;height:min(72%,720px);aspect-ratio:680/1035;transform:translateX(-50%);z-index:2;border:0;padding:0;background:none;color:var(--cream);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hx-brew:focus-visible{outline:3px dashed var(--cream);outline-offset:8px}
+.hx-brew-inner{position:relative;display:block;width:100%;height:100%}
+.hx-svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 0 transparent)}
+.hx-svg path:not(.hx-fill){paint-order:stroke}
+.hx-ahh{position:absolute;left:58%;top:2%;font:400 clamp(34px,4vw,64px)/1 'Sedgwick Ave Display',cursive;color:var(--cream);opacity:0;pointer-events:none;white-space:nowrap}
+.hx-tag{position:absolute;left:4.5%;bottom:7%;z-index:3;margin:0;font:400 clamp(26px,2.6vw,44px)/1 'Sedgwick Ave Display',cursive;text-transform:uppercase;transform:rotate(-4deg)}
+.hx-cta{position:absolute;right:4.5%;bottom:7%;z-index:3;display:flex;gap:12px}
+.hx-cta a{display:grid;place-items:center;min-height:52px;padding:0 26px;border:1.5px solid var(--cream);border-radius:99px;font-size:14px;font-weight:700;color:var(--cream);transition:background .22s,color .22s,transform .22s}
+.hx-cta .hx-primary{background:var(--cream);color:var(--blue)}
+.hx-cta a:hover{background:var(--ink);border-color:var(--ink);color:var(--cream);transform:translateY(-2px)}
+.hx-cue{position:absolute;left:50%;bottom:2.2%;transform:translateX(-50%);z-index:3;font:400 15px/1 'Sedgwick Ave Display',cursive;opacity:.8;text-transform:uppercase;display:none}
+.hx-cream{position:absolute;inset:0;background:var(--cream);opacity:0;z-index:5;pointer-events:none}
+@media (max-width:800px){
+  .hx-top{top:18px;justify-content:center;font-size:10px}
+  .hx-top span+span{display:none}
+  .hx-word-wrap{top:9%}
+  .hx-word{flex-direction:column;align-items:center;gap:0;font-size:min(27vw,14svh)}
+  .hx-brew{height:min(50%,96vw,calc(84% - min(46.44vw,24.1svh) - 127px));bottom:calc(7% + 108px)}
+  .hx-tag{left:50%;bottom:calc(7% + 64px);transform:translateX(-50%) rotate(-3deg);font-size:min(24px,6.2vw);text-align:center;white-space:nowrap}
+  .hx-tag br{display:none}
+  .hx-cta{left:5%;right:5%;bottom:4%}
+  .hx-cta a{flex:1;padding:0 8px;font-size:13px}
+}
+@media (min-width:801px) and (max-width:1150px){
+  .hx-brew{height:min(70%,58vw)}
+  .hx-cta{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){.hx-cue{display:none}}
+.hx-fill{position:absolute;inset:0;background:var(--blue);-webkit-mask:url('/assets/v2/brew-silhouette.webp') center/100% 100% no-repeat;mask:url('/assets/v2/brew-silhouette.webp') center/100% 100% no-repeat}
+.hx-svg{position:relative}

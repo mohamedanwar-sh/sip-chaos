@@ -1,0 +1,19 @@
+.manifesto {background:var(--cream); color:var(--ink)}
+.promise {padding:clamp(64px,9vw,146px) 4%; text-align:center; display:grid; align-content:center; justify-items:center; gap:clamp(16px,2.4vw,36px)}
+.promise h2 {color:var(--blue);font:400 clamp(20px,1.9vw,30px)/1.2 'Sedgwick Ave Display',cursive;transform:rotate(-3deg)}
+.promise p:not(.sr-only) {max-width:13em;font:400 clamp(46px,8.2vw,150px)/.96 'Sedgwick Ave Display',cursive;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
+.strike,.finish {display:inline-block;position:relative;white-space:nowrap}
+.strike svg {position:absolute;width:104%;left:-2%;top:40%;height:.22em;stroke:var(--blue);stroke-width:7;stroke-linecap:round;fill:none;overflow:visible}
+.finish {--sweep:100%}
+.marker-ink {position:absolute;inset:-.02em -.14em;color:var(--cream);background:var(--blue);clip-path:polygon(0 8%,48% 2%,100% 0,98% 92%,58% 96%,2% 100%);padding:0 .14em;mask-image:linear-gradient(to right,black var(--sweep),transparent var(--sweep))}
+@media(prefers-reduced-motion:no-preference) and (min-height:580px) and (prefers-contrast:no-preference) and (forced-colors:none){
+  .manifesto::after{content:"";display:block;height:110svh}
+  .promise {position:sticky;top:74px;min-height:calc(100svh - 74px);padding-block:24px}
+  .promise p:not(.sr-only) {font-size:min(8.2vw,13.5svh,150px)}
+}
+@media(max-width:760px){
+  .promise p:not(.sr-only) {font-size:clamp(32px,9.6vw,56px);line-height:1.02}
+  @media(prefers-reduced-motion:no-preference) and (min-height:580px) and (prefers-contrast:no-preference) and (forced-colors:none){
+    .manifesto::after {height:80svh}
+  }
+}

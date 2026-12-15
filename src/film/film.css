@@ -1,0 +1,9 @@
+@font-face{font-family:Baloo;src:url('/assets/fonts/baloo-2-latin-800.woff2');font-weight:800}
+@font-face{font-family:Marker;src:url('/assets/fonts/permanent-marker-latin.woff2')}
+*{box-sizing:border-box}
+body{margin:0;background:#111;overflow:hidden}
+main{height:100dvh;display:grid;place-items:center;cursor:pointer}
+svg{display:block;width:100vw;height:100dvh;user-select:none}
+.headline{font:800 1px Baloo,sans-serif;letter-spacing:-.048em}
+.note{font-family:Marker,cursive}
+text{white-space:pre}

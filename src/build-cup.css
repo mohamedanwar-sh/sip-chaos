@@ -1,0 +1,259 @@
+.bc{background:var(--cream);color:var(--ink);padding:clamp(72px,8vw,120px) 4.5% clamp(80px,9vw,140px);scroll-margin-top:60px}
+.bc-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;margin-bottom:clamp(28px,3.5vw,48px)}
+.bc-head .eyebrow{grid-column:1/-1}
+.bc-head h2{margin:0;font-size:clamp(44px,6vw,96px);line-height:.95;letter-spacing:-.045em}
+.bc-lede{max-width:22ch;font-size:15px;line-height:1.5;color:#444;margin:0 0 10px}
+.bc-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(24px,4vw,64px);align-items:start}
+
+/* the stage */
+.bc-stage-frame{position:sticky;top:96px;min-width:0}
+.bc-stage{position:relative;height:min(calc(100svh - 130px),760px);min-height:520px;border-radius:32px;background:var(--blue);color:var(--cream);overflow:hidden;isolation:isolate;clip-path:inset(0 0 0 0 round 32px)}
+.bc-word{position:absolute;left:0;right:0;top:50%;transform:translateY(-58%);margin:0;text-align:center;font:800 clamp(90px,13vw,230px)/.8 'Baloo 2',sans-serif;letter-spacing:-.05em;color:#3a3ad6;z-index:-1;white-space:nowrap;pointer-events:none}
+.bc-cupwrap{position:absolute;left:50%;top:50%;height:74%;aspect-ratio:4/5;translate:-50% -52%;transform-origin:50% 100%}
+.bc-cup{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y;filter:drop-shadow(0 34px 30px rgba(0,0,0,.3))}
+.bc-cup:active{cursor:grabbing}
+.bc-name{position:absolute;left:50%;top:73%;display:inline-block;translate:-50% -50%;font:400 clamp(22px,2.6vw,44px)/1 'Sedgwick Ave Display',cursive;text-transform:uppercase;rotate:-7deg;pointer-events:none;white-space:nowrap;letter-spacing:.01em}
+.bc-name-A{color:var(--cream)}
+.bc-name-S{color:var(--blue)}
+.bc-badges{position:absolute;inset:0;pointer-events:none}
+.bc-badge{position:absolute;padding:8px 14px;border-radius:99px;background:var(--cream);color:var(--blue);font:400 clamp(14px,1.3vw,20px)/1 'Sedgwick Ave Display',cursive;white-space:nowrap;box-shadow:0 6px 0 rgba(0,0,0,.18);animation:bc-pop .45s cubic-bezier(.2,1.6,.4,1) both}
+.bc-badge-0{left:8%;top:16%;rotate:-10deg}
+.bc-badge-1{right:8%;top:22%;rotate:8deg}
+.bc-badge-2{left:5%;top:34%;rotate:6deg}
+.bc-badge-3{right:5%;top:40%;rotate:-6deg}
+.bc-badge-4{left:9%;top:52%;rotate:9deg}
+.bc-badge-5{right:9%;top:58%;rotate:-9deg}
+.bc-badge-6{left:6%;top:68%;rotate:-4deg}
+.bc-badge-7{left:32%;top:7%;rotate:5deg}
+@keyframes bc-pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.bc-hint{position:absolute;right:26px;top:24px;font:400 15px/1 'Sedgwick Ave Display',cursive;opacity:.75;text-transform:uppercase}
+.bc-total{position:absolute;left:28px;bottom:24px;display:grid;gap:4px;max-width:46%}
+.bc-total small{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.bc-total b{font:800 clamp(34px,3.4vw,52px)/1 'Baloo 2',sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.bc-total>span{font-size:12px;line-height:1.4;opacity:.8}
+
+/* the receipt that prints */
+.bc-receipt{position:absolute;left:50%;top:0;width:min(330px,82%);translate:-50% 0;background:#fff;color:#111;padding:26px 22px 30px;font:500 12px/1.5 ui-monospace,'SF Mono',Menlo,monospace;box-shadow:0 24px 40px rgba(0,0,0,.25);z-index:4}
+
+.bc-r-head{display:grid;gap:2px;text-align:center;margin:0 0 10px;border-bottom:1px dashed #999;padding-bottom:10px}
+.bc-r-head b{font:800 22px/1 'Baloo 2',sans-serif;color:var(--blue)}
+.bc-r-for{margin:0 0 8px;font:400 20px/1 'Sedgwick Ave Display',cursive;text-transform:uppercase;color:var(--blue)}
+.bc-receipt ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.bc-receipt li{display:flex;gap:8px}
+.bc-receipt li i{flex:1;border-bottom:1px dotted #bbb;translate:0 -4px}
+.bc-r-total{display:flex;justify-content:space-between;margin:12px 0 4px;padding-top:10px;border-top:1px dashed #999;font-weight:800;font-size:14px}
+.bc-r-note{margin:0;opacity:.75;font-size:11px}
+.bc-stamp{flex:none;padding:4px 7px;border:3px solid var(--blue);border-radius:8px;color:var(--blue);font:800 14px/1 'Baloo 2',sans-serif;letter-spacing:.04em;rotate:-12deg;opacity:.9}
+.bc-again{margin-top:14px;width:100%;min-height:44px;border:0;border-radius:99px;background:var(--blue);color:var(--cream);font:700 13px/1 Inter,sans-serif;cursor:pointer}
+
+/* the form */
+.bc-form{display:grid;gap:26px}
+.bc-step{border:0;margin:0;padding:0 0 22px;border-bottom:1.5px solid rgba(17,17,17,.14);min-width:0}
+.bc-step legend{display:flex;align-items:center;gap:10px;padding:0;margin-bottom:14px;font:800 clamp(20px,1.8vw,26px)/1 'Baloo 2',sans-serif;letter-spacing:-.02em}
+.bc-step legend span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--cream);font:700 12px/1 Inter,sans-serif;letter-spacing:0}
+.bc-opts{display:flex;flex-wrap:wrap;gap:10px}
+.bc-drink{flex:1 1 calc(50% - 10px);display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;padding:14px 16px;border:1.5px solid var(--ink);border-radius:18px;background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.bc-drink b{font:800 18px/1.1 'Baloo 2',sans-serif;letter-spacing:-.01em}
+.bc-drink span{grid-column:1;font-size:12.5px;line-height:1.35;opacity:.75}
+.bc-drink em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-weight:700;font-size:13px}
+.bc-drink:hover{transform:translateY(-2px)}
+.bc-drink[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--cream)}
+.bc-pill{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 20px;border:1.5px solid var(--ink);border-radius:99px;background:transparent;color:var(--ink);font:600 14px/1 Inter,sans-serif;cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.bc-pill small{font-size:11px;opacity:.7}
+.bc-pill:active{transform:scale(.96)}
+.bc-pill[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.bc-input{width:100%;min-height:56px;padding:0 20px;border:1.5px solid var(--ink);border-radius:16px;background:#fff;font:400 24px/1 'Sedgwick Ave Display',cursive;text-transform:uppercase;color:var(--blue)}
+.bc-input::placeholder{color:#676767;font-size:20px}
+.bc-input:focus{outline:3px solid var(--blue);outline-offset:2px}
+.bc-order{display:flex;justify-content:space-between;align-items:center;min-height:64px;padding:0 28px;border:0;border-radius:99px;background:var(--blue);color:var(--cream);font:800 20px/1 'Baloo 2',sans-serif;cursor:pointer;transition:background .2s,transform .2s;box-shadow:0 10px 30px rgba(36,36,200,.25)}
+.bc-order:hover{background:var(--ink);transform:translateY(-2px)}
+.bc-order span{font:700 16px/1 Inter,sans-serif}
+
+@media (max-width:860px){
+  .bc-head{grid-template-columns:1fr}
+  .bc-grid{grid-template-columns:1fr}
+  .bc-stage-frame{top:68px;padding-block:10px;background:var(--cream);z-index:3}
+  .bc-stage{height:46svh;min-height:330px;border-radius:24px;z-index:3}
+  .bc-total{left:16px;bottom:14px}
+  .bc-total b{font-size:28px}
+  .bc-total>span{display:none}
+  .bc-hint{display:none}
+  .bc-badge{font-size:11px;padding:5px 8px}
+  .bc-badge:nth-child(n){left:auto;right:auto}
+  .bc-badge-0,.bc-badge-2,.bc-badge-4,.bc-badge-6{left:3%!important}
+  .bc-badge-1,.bc-badge-3,.bc-badge-5,.bc-badge-7{right:3%!important}
+  .bc-drink{flex-basis:100%}
+  .bc-receipt{top:0;width:82%;padding:12px 12px 14px;font-size:10px;line-height:1.35}
+  .bc-r-note{display:none}
+  .bc-again{margin-top:8px;min-height:38px}
+  .bc-r-head b{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){.bc-badge{animation:none}}
+
+/* Brew, peeking in from the corner with an opinion */
+.bc-brew{position:absolute;right:-1%;bottom:-3%;width:clamp(96px,11vw,150px);z-index:2;pointer-events:none}
+.bc-brew img{display:block;width:100%;height:auto}
+.bc-say{position:absolute;right:102%;bottom:55%;width:max-content;max-width:min(210px,30vw);margin:0;padding:10px 14px;border-radius:16px 16px 4px 16px;background:var(--cream);color:var(--blue);font:600 14px/1.3 Inter,sans-serif;box-shadow:0 6px 0 rgba(0,0,0,.18);transform-origin:100% 100%;animation:bc-say .42s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes bc-say{from{opacity:0;transform:scale(.4) rotate(6deg)}}
+.bc-welcome{display:grid;gap:14px;padding:18px 20px;border-radius:20px;background:var(--blue);color:var(--cream);animation:bc-say .5s cubic-bezier(.2,1.4,.4,1) both;transform-origin:0 0}
+.bc-welcome p{margin:0;font-size:15px;line-height:1.45}
+.bc-welcome b{font:400 24px/1.1 'Sedgwick Ave Display',cursive;text-transform:uppercase;display:block;margin-bottom:4px}
+.bc-welcome span{display:block;font-size:13px;opacity:.75;margin-top:4px}
+.bc-welcome div{display:flex;gap:10px;flex-wrap:wrap}
+.bc-welcome button{min-height:44px;padding:0 20px;border-radius:99px;font:700 14px/1 Inter,sans-serif;cursor:pointer;border:1.5px solid var(--cream)}
+.bc-w-same{background:var(--cream);color:var(--blue)}
+.bc-w-new{background:transparent;color:var(--cream)}
+.bc-welcome button:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
+.bc-share:focus-visible,.bc-again:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.bc-cup:focus-visible{outline:3px dashed var(--cream);outline-offset:6px;border-radius:12px}
+.bc-share{margin-top:14px;width:100%;min-height:44px;border:2px solid var(--blue);border-radius:99px;background:#fff;color:var(--blue);font:700 13px/1 Inter,sans-serif;cursor:pointer}
+.bc-share + .bc-again,.bc-share-note + .bc-again{margin-top:8px}
+.bc-share-note{margin:8px 0 0;text-align:center;font-size:11px}
+@media (max-width:700px){
+  .bc-brew{width:74px;bottom:-4%}
+  .bc-say{font-size:11.5px;padding:7px 10px;max-width:40vw;bottom:16%;right:96%;border-radius:14px 14px 4px 14px}
+}
+@media (prefers-reduced-motion:reduce){.bc-say,.bc-welcome{animation:none}}
+
+/* Keep the ticket and the cup in separate layers on the sticky stage. */
+.bc-printed > :not(.bc-receipt){visibility:hidden}
+.bc-printed .bc-brew{visibility:visible}
+.bc-printed .bc-say{right:12%;bottom:102%;width:132px}
+.bc-was,.bc-order s{font-size:.75em;text-decoration:line-through;opacity:.85}
+.bc-receipt{max-height:calc(100% - 12px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.bc-receipt{padding-bottom:24px;mask:linear-gradient(#000 0 0) top / 100% calc(100% - 7px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,transparent 0) bottom / 14px 8px repeat-x}
+.bc-r-for{display:flex;align-items:center;justify-content:space-between;gap:6px;overflow-wrap:anywhere}
+.bc-loyalty{text-align:center;margin:16px 0;color:var(--blue);font:600 12px/1.4 Inter,sans-serif}
+.bc-marks{position:relative;display:flex;justify-content:center;gap:8px;margin-bottom:6px}
+.bc-marks svg{display:block;width:36px;rotate:-6deg}
+.bc-marks i{position:absolute;top:50%;left:50%;font:20px/1 Inter;color:var(--blue);opacity:0;pointer-events:none}
+.bc-marks i:nth-child(even){color:var(--cream);-webkit-text-stroke:1px var(--blue)}
+.bc-actions{display:flex;gap:8px}
+.bc-actions button{margin:0;min-height:44px;font-size:12px}
+.bc-form button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.bc-form .bc-welcome button:focus-visible{outline-color:var(--cream)}
+.bc-form[inert]{opacity:.62}
+@keyframes bc-print{from{transform:translateY(-102%)}}
+@keyframes bc-press{from{opacity:0;transform:scale(1.6) rotate(16deg)}}
+@keyframes bc-hearts{
+  0%{transform:translate(-50%,-50%) rotate(var(--angle)) scale(.3);opacity:0}
+  20%{opacity:1}
+  100%{transform:translate(-50%,-50%) rotate(var(--angle)) translateY(var(--reach));opacity:0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .bc-receipt{animation:bc-print .65s steps(14) both}
+  .bc-stamp,.bc-press{animation:bc-press .32s .68s cubic-bezier(.2,1.6,.4,1) both}
+  .bc-press{animation-delay:.92s}
+  .bc-marks i{animation:bc-hearts 1s 1.05s ease-out}
+}
+@media(max-width:1100px){
+  .bc-printed .bc-brew{visibility:hidden}
+}
+@media(max-width:860px){
+  .bc-receipt{width:min(340px,90%);padding:12px 14px 19px}
+  .bc-r-head{margin-bottom:5px;padding-bottom:5px}
+  .bc-r-for{font-size:17px;margin-bottom:6px}
+  .bc-r-for .bc-stamp{font-size:12px;border-width:2px}
+  .bc-receipt ul{gap:1px;font-size:11px}
+  .bc-receipt ul:has(li:nth-child(7)){grid-template-columns:1fr 1fr;column-gap:12px}
+  .bc-receipt li{gap:3px}
+  .bc-r-total{padding-top:4px;margin-top:5px}
+  .bc-loyalty{margin:8px 0 10px;font-size:11px}
+  .bc-marks svg{width:29px}
+  .bc-form :is(input,button){scroll-margin-top:max(340px,47svh)}
+}
+
+.bc-outline{display:inline-flex;align-items:center;justify-content:center;gap:9px;justify-self:start;min-height:46px;padding:0 21px;border:2px solid var(--blue);border-radius:99px;color:var(--blue);background:transparent;font:700 14px/1 Inter,sans-serif;cursor:pointer}
+.bc-outline:hover,.bc-outline[aria-disabled=true]{color:var(--cream);background:var(--blue)}
+.bc-surprise span{font-size:20px}
+.bc-form button:disabled{transition:none;cursor:wait;opacity:1}
+@media(prefers-reduced-motion:reduce){.bc-form button{transition:none;transform:none}}
+
+/* A native dialog keeps the entire drawing surface reachable above the sticky cup. */
+.bc-foam{width:min(360px,94vw);margin:auto;border:0;border-radius:26px;padding:24px;background:var(--cream);color:var(--ink)}
+.bc-foam::backdrop{background:rgba(17,17,17,.56)}
+.bc-foam h3{margin:0;font:800 23px/1.1 'Baloo 2',sans-serif}
+.bc-foam canvas{display:block;margin:22px auto;width:min(300px,100%,60svh);height:auto;touch-action:none;cursor:crosshair;border-radius:50%}
+.bc-foam button{border-radius:99px;min-height:44px;font:700 14px/1 Inter,sans-serif;cursor:pointer;color:var(--blue);background:none;border:1.5px solid}
+.bc-foam .bc-close{position:absolute;top:12px;right:12px;width:44px;border:0;font-size:26px}
+.bc-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bc-tools button:last-child{background:var(--blue);color:var(--cream)}
+body:has(.bc-foam[open]){overflow:hidden}
+.bc-lid,.bc-r-art{display:block;border-radius:50%;aspect-ratio:1}
+.bc-lid{position:absolute;left:4%;top:4%;width:min(18%,112px);border:3px solid var(--cream);box-shadow:0 5px 0 #1113;pointer-events:none}
+.bc-lid + .bc-badges .bc-badge-0{top:23%}
+.bc-r-head{position:relative}
+.bc-r-art{position:absolute;width:44px;left:0;top:-6px}
+.bc-r-head:has(img){padding-left:46px;padding-right:46px}
+.bc-r-head:has(img) span{font-size:10px}
+@media(max-width:860px){
+  .bc-r-art{width:34px;top:0}
+  .bc-r-head:has(img){padding-inline:36px}
+  .bc-say{right:98%;max-width:38vw;bottom:24%}
+  .bc-total{max-width:32%}
+  .bc-total b{font-size:26px;white-space:nowrap}
+  .bc-badges .bc-badge-6{top:65%}
+  .bc-total .bc-was{display:block}
+}
+@media(prefers-reduced-motion:no-preference){
+  .bc-printed .bc-cupwrap{animation:bc-out .55s ease-in both;pointer-events:none}
+  .bc-stage.bc-return .bc-cupwrap{animation:bc-in .6s ease-out}
+}
+@keyframes bc-out{
+  from{visibility:visible;translate:-50% -52%;rotate:0deg}
+  to{visibility:hidden;translate:75% -52%;rotate:12deg}
+}
+@keyframes bc-in{from{translate:-175% -52%;rotate:-12deg}}
+
+/* Fixed to the viewport so the stage's rounded clip never cuts off the flight. */
+.bc-flight,.bag-dot{position:fixed;top:0;left:0;translate:-50% -50%;pointer-events:none;z-index:1000}
+.bc-flight{height:70px;aspect-ratio:4/5;filter:drop-shadow(0 3px 4px #1113)}
+.bc-flight>img:first-child{display:block;width:100%;height:100%}
+.bc-flight .bc-name{font-size:6px}
+.bc-flight-lid{position:absolute;top:1%;left:-8%;width:40%;border-radius:50%;border:1px solid var(--cream)}
+.bag-dot{width:7px;height:7px;border-radius:50%;border:1px solid var(--blue)}
+@media(max-width:860px){
+  .bc-flight{height:52px}
+  .bc-flight .bc-name{font-size:4.5px}
+}
+
+/* Reserve a readable bottom row for Brew and the price on compact screens. */
+.bc-say,.bc-welcome b{overflow-wrap:anywhere}
+.bc-step legend span{flex:none}
+.bc-input:dir(rtl),.bc-name:dir(rtl),.bc-r-for bdi:dir(rtl){line-height:1.35}
+.bc-r-for bdi{font-weight:400}
+@media(max-width:360px){
+  .bc-stage{min-height:348px}
+  .bc-total b{font-size:22px}
+  .bc-total small{font-size:10px;white-space:nowrap}
+  .bc-brew{width:60px;bottom:-3%}
+  .bc-say{max-width:36vw;padding:6px 7px;font-size:11px}
+  .bc-receipt{width:95%;padding:9px 10px 16px}
+  .bc-r-for{font-size:14px}
+  .bc-r-for .bc-stamp{font-size:11px}
+  .bc-receipt ul{font-size:10px}
+  .bc-actions button{font-size:11px}
+  .bc-loyalty{margin:6px 0}
+  .bc-foam h3{font-size:20px}
+  .bc-order{padding-inline:20px}
+}
+@media(min-width:861px) and (max-width:1200px){
+  .bc-total{left:16px;bottom:16px;max-width:43%}
+  .bc-total>span{font-size:11px;text-wrap:balance}
+  .bc-total b{font-size:30px}
+  .bc-brew{width:88px;bottom:-2%}
+  .bc-say{max-width:15vw;font-size:12px;padding:8px 10px;bottom:30%}
+  .bc-total .bc-was{display:block}
+}
+
+@media(min-width:361px) and (max-width:430px){
+  .bc-total b{font-size:24px}
+  .bc-say{max-width:36vw}
+}
+@media(max-width:360px){
+  .bc-r-head:has(img) span{font-size:9px}
+  .bc-form :is(input,button){scroll-margin-top:365px}
+}
+@media(max-height:700px) and (max-width:860px){
+  .bc-receipt .bc-share-note{position:sticky;bottom:0;background:white}
+}

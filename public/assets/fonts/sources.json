@@ -1,0 +1,20 @@
+[
+  {
+    "family": "Baloo 2",
+    "source": "https://fonts.gstatic.com/s/baloo2/v23/wXK0E3kTposypRydzVT08TS3JnAmtdiayppo_lc.woff2",
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/baloo2/OFL.txt",
+    "bytes": 18632
+  },
+  {
+    "family": "Inter",
+    "source": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/OFL.txt",
+    "bytes": 48256
+  },
+  {
+    "family": "Permanent Marker",
+    "source": "https://fonts.gstatic.com/s/permanentmarker/v16/Fh4uPib9Iyv2ucM6pGQMWimMp004La2Cfw.woff2",
+    "license": "https://raw.githubusercontent.com/google/fonts/main/apache/permanentmarker/LICENSE.txt",
+    "bytes": 29564
+  }
+]

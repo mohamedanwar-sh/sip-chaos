@@ -1,0 +1,12 @@
+.title-mark {
+  display:inline-block;position:relative;vertical-align:middle;transform:rotate(-2.2deg);
+  font:400 1em/1.15 'Sedgwick Ave Display',cursive;letter-spacing:0;text-transform:uppercase;
+  white-space:nowrap;padding:0 .19em .06em;margin:.07em 0 .12em;
+}
+.title-mark>span {position:absolute;inset:0;padding:inherit;color:var(--cream);clip-path:inset(0)}
+.title-mark>span::before {
+  content:'';position:absolute;inset:0;z-index:-1;background:var(--blue);
+  clip-path:polygon(0 6%,38% 3%,62% 5%,99% 1%,98% 15%,100% 21%,99% 84%,100% 94%,66% 97%,37% 95%,1% 100%,2% 88%,0 85%,1% 46%);
+}
+.club-copy .title-mark {font-size:min(.73em,10vw)}
+@media(max-width:760px){.counter .title-mark{display:table;margin-inline:auto}}
