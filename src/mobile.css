@@ -19,3 +19,14 @@
   .seam-tape{height:110px}
   .seam-fall{height:90px}
 }
+
+/* Phone: the pinned cup is a compact preview, the choices own the screen */
+@media (max-width:700px){
+  .bc-stage-frame{top:60px;padding-block:6px}
+  .bc-stage{height:27svh;min-height:200px;max-height:250px;border-radius:20px}
+  .bc-total{left:14px;bottom:10px}
+  .bc-total small{font-size:9px}
+  .bc-total b{font-size:22px}
+  .bc-brew{width:54px;right:0;bottom:-4%}
+  .bc-say{display:none}
+}
