@@ -12,3 +12,9 @@
   .seam-tape{height:110px}
   .seam-fall{height:90px}
 }
+
+/* Phone: the heart opens straight into the cream page, no long blue hold before the drips */
+@media (max-width:700px){
+  .hx-cream{background:var(--cream)}
+  .seam-spill{display:none}
+}

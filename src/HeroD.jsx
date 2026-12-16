@@ -79,7 +79,9 @@ export default function HeroD() {
         .to(word, {x: toCenter('x'), y: toCenter('y'), ease: 'power2.inOut', duration: .6}, .05)
         .to(word, {scale: () => Math.max(70, Math.hypot(innerWidth, innerHeight) * 3.4 / (oEl.offsetWidth * .4)), ease: 'power3.in', duration: .95}, .15)
         .to(q('.hx-l:not(.hx-l-o)'), {opacity: 0, duration: .25}, .5)
-        .to(q('.hx-cream'), {opacity: 1, duration: .1, ease: 'none'}, .95);
+        .to(q('.hx-cream'), {opacity: 1, duration: .1, ease: 'none'}, .95)
+        // once the page is cream, drop the giant letters: phones can't paint a word scaled this far and show blue instead
+        .set(word, {autoAlpha: 0, scale: 1}, 1.06);
     });
 
     // 4. Desktop: Brew watches the cursor, the letters lean away from it.
