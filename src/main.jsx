@@ -12,6 +12,7 @@ import Closing from './Closing';
 import BrewPeek from './BrewPeek';
 import useInitialAnchor from './useInitialAnchor';
 import {useCart, cartCount, cartTotal, cartRemove, cartLine, egp} from './cart-store';
+import {Analytics} from '@vercel/analytics/react';
 import './fonts.css';
 import './style.css';
 import './site.css';
@@ -165,6 +166,7 @@ function App() {
     <SiteFooter />
     <StreetTools />
     <BrewPeek />
+    <Analytics />
   </div>;
 }
 
